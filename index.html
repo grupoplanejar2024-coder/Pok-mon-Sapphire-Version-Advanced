@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -57,115 +57,35 @@
             perspective: 1000px;
         }
 
-        /* Cartucho 3D */
-        .cartridge-wrapper {
+        /* Área da capa sem cartucho */
+        .cover-wrapper {
             width: 100%;
-            padding: 25px 10px 15px 10px;
+            padding: 22px 20px 10px 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             transform-style: preserve-3d;
-            transition: transform 0.1s ease-out;
-            cursor: pointer;
         }
 
-        /* Corpo do cartucho Game Boy Advance (Azul Safira Translúcido) */
-        .gba-cart-body {
-            width: 284px;
-            height: 176px;
-            position: relative;
-            background: linear-gradient(145deg, rgba(28, 108, 224, 0.96) 0%, rgba(12, 54, 136, 0.98) 62%, rgba(6, 26, 72, 0.99) 100%);
-            border-radius: 8px 8px 4px 4px;
-            border: 1.5px solid #3b82f6;
-            box-shadow:
-                inset 0 2px 5px rgba(147, 197, 253, 0.45),
-                inset 0 -5px 10px rgba(0, 0, 0, 0.65),
-                inset 3px 0 5px rgba(147, 197, 253, 0.2),
-                inset -3px 0 5px rgba(0, 0, 0, 0.55);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 4px 0 6px 0;
-            transform: translateZ(20px);
-            filter: drop-shadow(0 15px 22px rgba(0, 0, 0, 0.75));
-            overflow: hidden;
-        }
-
-        /* Faixa superior com relevo GAME BOY ADVANCE */
-        .gba-top-band {
+        .cover-frame {
             width: 100%;
-            height: 26px;
-            padding: 0 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 2px solid rgba(4, 18, 48, 0.8);
-            background: linear-gradient(180deg, rgba(44, 128, 240, 0.72) 0%, rgba(11, 49, 120, 0.88) 100%);
-        }
-
-        .gba-logo-text {
-            font-size: 11px;
-            font-weight: 900;
-            font-style: italic;
-            letter-spacing: 1.5px;
-            color: rgba(10, 37, 92, 0.92);
-            text-shadow:
-                0 1px 0 rgba(147, 197, 253, 0.35),
-                0 -1px 0 rgba(0, 0, 0, 0.55);
-            white-space: nowrap;
-            user-select: none;
-        }
-
-        /* Ranhuras laterais do GBA */
-        .gba-groove {
-            position: absolute;
-            top: 26px;
-            bottom: 0;
-            width: 11px;
-            background: rgba(4, 18, 48, 0.5);
-            border-left: 1px solid rgba(0, 0, 0, 0.45);
-            border-right: 1px solid rgba(147, 197, 253, 0.22);
-        }
-        .gba-groove.left { left: 0; }
-        .gba-groove.right { right: 0; }
-
-        /* Rebaixo da etiqueta */
-        .gba-label-recess {
-            width: 236px;
-            height: 118px;
-            margin-top: 8px;
-            padding: 3px;
-            background: #051129;
-            border-radius: 6px;
-            box-shadow:
-                inset 0 2px 5px rgba(0, 0, 0, 0.9),
-                0 1px 1px rgba(147, 197, 253, 0.25);
-            display: flex;
-            z-index: 2;
-        }
-
-        .gba-label-sticker {
-            width: 100%;
-            height: 100%;
-            border-radius: 4px;
+            aspect-ratio: 16 / 10;
+            border-radius: 10px;
             overflow: hidden;
             position: relative;
-            background: #0b1c48;
-            border: 1px solid #040c1f;
-        }
-
-        /* Capa centrada sem a faixa branca da lombada */
-        .gba-sticker-art {
-            width: 100%;
-            height: 100%;
             background-color: #0b1c48;
             background-position: 96.8% 54%;
             background-size: 272% auto;
             background-repeat: no-repeat;
+            border: 1.5px solid rgba(96, 165, 250, 0.35);
+            box-shadow:
+                0 16px 32px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.12s ease-out, box-shadow 0.25s ease;
+            cursor: pointer;
         }
 
-        /* Reflexo na etiqueta */
-        .gba-label-sticker::after {
+        .cover-frame::after {
             content: '';
             position: absolute;
             top: 0;
@@ -175,28 +95,16 @@
             background: linear-gradient(
                 90deg,
                 transparent,
-                rgba(255, 255, 255, 0.25),
+                rgba(255, 255, 255, 0.22),
                 transparent
             );
             transform: skewX(-25deg);
-            transition: left 0.6s ease;
-            z-index: 3;
+            transition: left 0.65s ease;
             pointer-events: none;
         }
 
-        .gba-cart-body:hover .gba-label-sticker::after {
+        .cover-frame:hover::after {
             left: 160%;
-        }
-
-        /* Seta inferior do cartucho */
-        .gba-bottom-arrow {
-            margin-top: 5px;
-            width: 0;
-            height: 0;
-            border-left: 9px solid transparent;
-            border-right: 9px solid transparent;
-            border-top: 7px solid rgba(5, 21, 56, 0.92);
-            filter: drop-shadow(0 1px 0 rgba(147, 197, 253, 0.25));
         }
 
         /* Informações */
@@ -314,10 +222,6 @@
         }
 
         @media (max-width: 400px) {
-            .gba-cart-body {
-                transform: scale(0.88) translateZ(20px);
-            }
-
             #game-card {
                 margin-left: 10px;
                 margin-right: 10px;
@@ -334,24 +238,14 @@
 
     <div id="game-card">
 
-        <!-- Cartucho Game Boy Advance -->
-        <div class="cartridge-wrapper" id="cartridge3d">
-            <div class="gba-cart-body">
-                <div class="gba-top-band">
-                    <span class="gba-logo-text">GAME BOY ADVANCE</span>
-                </div>
-
-                <div class="gba-groove left"></div>
-                <div class="gba-groove right"></div>
-
-                <div class="gba-label-recess">
-                    <div class="gba-label-sticker">
-                        <div id="cover-art" class="gba-sticker-art" role="img" aria-label="Capa Pokémon Sapphire Version"></div>
-                    </div>
-                </div>
-
-                <div class="gba-bottom-arrow"></div>
-            </div>
+        <!-- Capa do jogo sem cartucho -->
+        <div class="cover-wrapper">
+            <div
+                id="cover-frame"
+                class="cover-frame"
+                role="img"
+                aria-label="Capa Pokémon Sapphire Version"
+            ></div>
         </div>
 
         <!-- Informações do jogo -->
@@ -365,12 +259,12 @@
             </div>
 
             <p class="description">
-                Explora a região de Hoenn, enfrenta a Equipa Aqua e captura o Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
+                Explore a região de Hoenn, enfrente a Equipe Aqua e capture Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
             </p>
 
             <div class="details">
                 <ul>
-                    <li><strong>🕹️ Género:</strong> RPG / Aventura</li>
+                    <li><strong>🕹️ Gênero:</strong> RPG / Aventura</li>
                 </ul>
             </div>
 
@@ -387,35 +281,32 @@
 
     <script>
         /* Capa do jogo */
-        const COVER_FILE = 'pokemonsapphire_3.jpg';
-        document.getElementById('cover-art').style.backgroundImage = `url('./${encodeURI(COVER_FILE)}')`;
+        const COVER_FILE = 'pokemonsapphire_4.jpg';
+        const coverFrame = document.getElementById('cover-frame');
+        coverFrame.style.backgroundImage = `url('./${encodeURI(COVER_FILE)}')`;
 
-        /* Efeito 3D do cartucho */
+        /* Efeito 3D na capa */
         const card = document.getElementById('game-card');
-        const cartridge = document.getElementById('cartridge3d');
 
         card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
+            const rect = coverFrame.getBoundingClientRect();
             const x = e.clientX - rect.left - rect.width / 2;
             const y = e.clientY - rect.top - rect.height / 2;
 
-            const rotateX = (-y / 14).toFixed(2);
-            const rotateY = (x / 14).toFixed(2);
+            const rotateX = (-y / 18).toFixed(2);
+            const rotateY = (x / 18).toFixed(2);
 
-            cartridge.style.transform =
-                `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            coverFrame.style.transition = 'none';
+            coverFrame.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
         });
 
         card.addEventListener('mouseleave', () => {
-            cartridge.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-            cartridge.style.transition = 'transform 0.5s ease';
+            coverFrame.style.transition = 'transform 0.45s ease, box-shadow 0.25s ease';
+            coverFrame.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
         });
 
-        card.addEventListener('mouseenter', () => {
-            cartridge.style.transition = 'none';
-        });
-
-        /* Configuração dos ficheiros do repositório */
+        /* Configuração dos arquivos do repositório */
         const ROM_FILE = 'Pokemon - Sapphire Version (USA, Europe) (Rev 2).gba';
 
         const CDN_BASES = [
