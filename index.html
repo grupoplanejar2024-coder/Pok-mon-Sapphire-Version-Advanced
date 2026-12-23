@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -105,6 +105,35 @@
 
         .cover-frame:hover::after {
             left: 160%;
+        }
+
+        .cover-fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            text-align: center;
+            background: rgba(11, 28, 72, 0.92);
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .cover-fallback label {
+            background: #1d4ed8;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #60a5fa;
+        }
+
+        .cover-fallback input {
+            display: none;
         }
 
         /* Informações */
@@ -245,7 +274,13 @@
                 class="cover-frame"
                 role="img"
                 aria-label="Capa Pokémon Sapphire Version"
-            ></div>
+            >
+                <div id="cover-fallback" class="cover-fallback">
+                    <span>Imagem da capa não encontrada na pasta.</span>
+                    <label for="cover-upload">Escolher imagem</label>
+                    <input id="cover-upload" type="file" accept="image/*">
+                </div>
+            </div>
         </div>
 
         <!-- Informações do jogo -->
@@ -259,12 +294,12 @@
             </div>
 
             <p class="description">
-                Explore a região de Hoenn, enfrente a Equipe Aqua e capture Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
+                Explora a região de Hoenn, enfrenta a Equipa Aqua e captura o Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
             </p>
 
             <div class="details">
                 <ul>
-                    <li><strong>🕹️ Gênero:</strong> RPG / Aventura</li>
+                    <li><strong>🕹️ Género:</strong> RPG / Aventura</li>
                 </ul>
             </div>
 
@@ -280,10 +315,43 @@
     </div>
 
     <script>
-        /* Capa do jogo */
-        const COVER_FILE = 'pokemonsapphire_4.jpg';
+        /* Capa do jogo com fallback automático entre os nomes enviados */
+        const COVER_CANDIDATES = [
+            'pokemonsapphire_4.jpg',
+            'pokemonsapphire_3.jpg',
+            'pokemonsapphire_2.jpg',
+            'pokemonsapphire.jpg'
+        ];
+
         const coverFrame = document.getElementById('cover-frame');
-        coverFrame.style.backgroundImage = `url('./${encodeURI(COVER_FILE)}')`;
+        const coverFallback = document.getElementById('cover-fallback');
+        const coverUpload = document.getElementById('cover-upload');
+
+        function tryLoadCover(index = 0) {
+            if (index >= COVER_CANDIDATES.length) {
+                coverFallback.style.display = 'flex';
+                return;
+            }
+
+            const candidate = COVER_CANDIDATES[index];
+            const probe = new Image();
+            probe.onload = () => {
+                coverFrame.style.backgroundImage = `url('./${encodeURI(candidate)}')`;
+                coverFallback.style.display = 'none';
+            };
+            probe.onerror = () => tryLoadCover(index + 1);
+            probe.src = `./${encodeURI(candidate)}`;
+        }
+
+        coverUpload.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            coverFrame.style.backgroundImage = `url('${url}')`;
+            coverFallback.style.display = 'none';
+        });
+
+        tryLoadCover(0);
 
         /* Efeito 3D na capa */
         const card = document.getElementById('game-card');
@@ -306,7 +374,7 @@
             coverFrame.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
         });
 
-        /* Configuração dos arquivos do repositório */
+        /* Configuração dos ficheiros do repositório */
         const ROM_FILE = 'Pokemon - Sapphire Version (USA, Europe) (Rev 2).gba';
 
         const CDN_BASES = [
