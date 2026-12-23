@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -71,11 +71,11 @@
 
         /* Corpo do cartucho Game Boy Advance (Azul Safira Translúcido) */
         .gba-cart-body {
-            width: 276px;
-            height: 186px;
+            width: 284px;
+            height: 176px;
             position: relative;
-            background: linear-gradient(145deg, rgba(24, 96, 206, 0.94) 0%, rgba(12, 52, 128, 0.96) 62%, rgba(6, 26, 70, 0.99) 100%);
-            border-radius: 10px 10px 5px 5px;
+            background: linear-gradient(145deg, rgba(28, 108, 224, 0.96) 0%, rgba(12, 54, 136, 0.98) 62%, rgba(6, 26, 72, 0.99) 100%);
+            border-radius: 8px 8px 4px 4px;
             border: 1.5px solid #3b82f6;
             box-shadow:
                 inset 0 2px 5px rgba(147, 197, 253, 0.45),
@@ -85,7 +85,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 8px 0 6px 0;
+            padding: 4px 0 6px 0;
             transform: translateZ(20px);
             filter: drop-shadow(0 15px 22px rgba(0, 0, 0, 0.75));
             overflow: hidden;
@@ -94,20 +94,20 @@
         /* Faixa superior com relevo GAME BOY ADVANCE */
         .gba-top-band {
             width: 100%;
-            height: 28px;
+            height: 26px;
             padding: 0 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-bottom: 2px solid rgba(4, 18, 48, 0.75);
-            background: linear-gradient(180deg, rgba(37, 118, 232, 0.75) 0%, rgba(11, 49, 120, 0.85) 100%);
+            border-bottom: 2px solid rgba(4, 18, 48, 0.8);
+            background: linear-gradient(180deg, rgba(44, 128, 240, 0.72) 0%, rgba(11, 49, 120, 0.88) 100%);
         }
 
         .gba-logo-text {
             font-size: 11px;
             font-weight: 900;
             font-style: italic;
-            letter-spacing: 1.4px;
+            letter-spacing: 1.5px;
             color: rgba(10, 37, 92, 0.92);
             text-shadow:
                 0 1px 0 rgba(147, 197, 253, 0.35),
@@ -116,12 +116,12 @@
             user-select: none;
         }
 
-        /* Ranuras laterais do GBA */
+        /* Ranhuras laterais do GBA */
         .gba-groove {
             position: absolute;
-            top: 28px;
+            top: 26px;
             bottom: 0;
-            width: 12px;
+            width: 11px;
             background: rgba(4, 18, 48, 0.5);
             border-left: 1px solid rgba(0, 0, 0, 0.45);
             border-right: 1px solid rgba(147, 197, 253, 0.22);
@@ -131,14 +131,14 @@
 
         /* Rebaixo da etiqueta */
         .gba-label-recess {
-            width: 224px;
-            height: 122px;
-            margin-top: 9px;
+            width: 236px;
+            height: 118px;
+            margin-top: 8px;
             padding: 3px;
-            background: #06132e;
-            border-radius: 5px;
+            background: #051129;
+            border-radius: 6px;
             box-shadow:
-                inset 0 2px 5px rgba(0, 0, 0, 0.85),
+                inset 0 2px 5px rgba(0, 0, 0, 0.9),
                 0 1px 1px rgba(147, 197, 253, 0.25);
             display: flex;
             z-index: 2;
@@ -147,20 +147,20 @@
         .gba-label-sticker {
             width: 100%;
             height: 100%;
-            border-radius: 3px;
+            border-radius: 4px;
             overflow: hidden;
             position: relative;
             background: #0b1c48;
             border: 1px solid #040c1f;
         }
 
-        /* Recorte da frente da capa (lado direito de pokemonsapphire.jpg) */
+        /* Capa centrada sem a faixa branca da lombada */
         .gba-sticker-art {
             width: 100%;
             height: 100%;
             background-color: #0b1c48;
-            background-position: right center;
-            background-size: 218% auto;
+            background-position: 96.8% 54%;
+            background-size: 272% auto;
             background-repeat: no-repeat;
         }
 
@@ -193,9 +193,9 @@
             margin-top: 5px;
             width: 0;
             height: 0;
-            border-left: 8px solid transparent;
-            border-right: 8px solid transparent;
-            border-top: 7px solid rgba(5, 21, 56, 0.9);
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-top: 7px solid rgba(5, 21, 56, 0.92);
             filter: drop-shadow(0 1px 0 rgba(147, 197, 253, 0.25));
         }
 
@@ -365,12 +365,12 @@
             </div>
 
             <p class="description">
-                Explore a região de Hoenn, enfrente a Equipe Aqua e capture Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
+                Explora a região de Hoenn, enfrenta a Equipa Aqua e captura o Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
             </p>
 
             <div class="details">
                 <ul>
-                    <li><strong>🕹️ Gênero:</strong> RPG / Aventura</li>
+                    <li><strong>🕹️ Género:</strong> RPG / Aventura</li>
                 </ul>
             </div>
 
@@ -415,7 +415,7 @@
             cartridge.style.transition = 'none';
         });
 
-        /* Configuração dos arquivos do repositório */
+        /* Configuração dos ficheiros do repositório */
         const ROM_FILE = 'Pokemon - Sapphire Version (USA, Europe) (Rev 2).gba';
 
         const CDN_BASES = [
