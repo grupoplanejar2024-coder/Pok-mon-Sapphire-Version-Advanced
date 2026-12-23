@@ -2,244 +2,469 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokémon Sapphire Version - Cartucho GBA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pokémon Sapphire Version - Kubo Touch</title>
+
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
+        }
+
+        body, html {
             margin: 0;
             padding: 0;
-        }
-
-        body {
-            background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #e2e8f0;
-            padding: 20px;
-        }
-
-        /* Estrutura Principal do Cartucho GBA (Azul Safira Translúcido) */
-        .gba-cartridge {
-            position: relative;
-            width: 380px;
-            height: 245px;
-            background: linear-gradient(145deg, rgba(16, 78, 173, 0.92) 0%, rgba(10, 44, 109, 0.95) 60%, rgba(6, 26, 68, 0.98) 100%);
-            border-radius: 14px 14px 6px 6px;
-            box-shadow: 
-                inset 0 2px 6px rgba(135, 195, 255, 0.45),
-                inset 0 -8px 18px rgba(0, 0, 0, 0.6),
-                0 25px 45px rgba(0, 0, 0, 0.7),
-                0 0 25px rgba(24, 110, 240, 0.25);
-            border: 2px solid #1d4ed8;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .gba-cartridge:hover {
-            transform: translateY(-6px);
-            box-shadow: 
-                inset 0 2px 8px rgba(160, 210, 255, 0.55),
-                inset 0 -8px 18px rgba(0, 0, 0, 0.6),
-                0 32px 55px rgba(0, 0, 0, 0.8),
-                0 0 35px rgba(59, 130, 246, 0.4);
-        }
-
-        /* Detalhe da parte superior com o logo em relevo "GAME BOY ADVANCE" */
-        .gba-top-lip {
             width: 100%;
-            height: 44px;
-            background: linear-gradient(180deg, rgba(30, 102, 209, 0.85) 0%, rgba(11, 52, 128, 0.9) 100%);
-            border-bottom: 3px solid rgba(4, 18, 48, 0.8);
+            min-height: 100%;
+            background-color: #121212;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            padding: 15px;
+            background: #1e1e1e;
+            z-index: 5;
+        }
+
+        .badge {
+            background: #1d4ed8;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            border: 1px solid #60a5fa;
+        }
+
+        #game-card {
+            width: 100%;
+            max-width: 440px;
+            margin: 80px 20px 20px 20px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            perspective: 1000px;
+        }
+
+        /* Cartucho 3D */
+        .cartridge-wrapper {
+            width: 100%;
+            padding: 25px 10px 15px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            cursor: pointer;
+        }
+
+        /* Corpo do cartucho Game Boy Advance (Azul Safira Translúcido) */
+        .gba-cart-body {
+            width: 276px;
+            height: 186px;
+            position: relative;
+            background: linear-gradient(145deg, rgba(24, 96, 206, 0.94) 0%, rgba(12, 52, 128, 0.96) 62%, rgba(6, 26, 70, 0.99) 100%);
+            border-radius: 10px 10px 5px 5px;
+            border: 1.5px solid #3b82f6;
+            box-shadow:
+                inset 0 2px 5px rgba(147, 197, 253, 0.45),
+                inset 0 -5px 10px rgba(0, 0, 0, 0.65),
+                inset 3px 0 5px rgba(147, 197, 253, 0.2),
+                inset -3px 0 5px rgba(0, 0, 0, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 0 6px 0;
+            transform: translateZ(20px);
+            filter: drop-shadow(0 15px 22px rgba(0, 0, 0, 0.75));
+            overflow: hidden;
+        }
+
+        /* Faixa superior com relevo GAME BOY ADVANCE */
+        .gba-top-band {
+            width: 100%;
+            height: 28px;
+            padding: 0 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+            border-bottom: 2px solid rgba(4, 18, 48, 0.75);
+            background: linear-gradient(180deg, rgba(37, 118, 232, 0.75) 0%, rgba(11, 49, 120, 0.85) 100%);
         }
 
-        .gba-top-text {
-            font-family: Arial, Helvetica, sans-serif;
+        .gba-logo-text {
+            font-size: 11px;
             font-weight: 900;
             font-style: italic;
-            font-size: 16px;
-            letter-spacing: 2px;
-            color: rgba(12, 46, 110, 0.9);
-            text-shadow: 
-                1px 1px 0 rgba(120, 180, 255, 0.35),
-                -1px -1px 0 rgba(0, 0, 0, 0.4);
+            letter-spacing: 1.4px;
+            color: rgba(10, 37, 92, 0.92);
+            text-shadow:
+                0 1px 0 rgba(147, 197, 253, 0.35),
+                0 -1px 0 rgba(0, 0, 0, 0.55);
+            white-space: nowrap;
             user-select: none;
         }
 
-        /* Ranuras laterais do cartucho */
-        .side-groove {
+        /* Ranuras laterais do GBA */
+        .gba-groove {
             position: absolute;
-            top: 44px;
+            top: 28px;
             bottom: 0;
-            width: 14px;
-            background: rgba(5, 22, 58, 0.55);
-            border-right: 1px solid rgba(100, 165, 255, 0.2);
-            border-left: 1px solid rgba(0, 0, 0, 0.4);
+            width: 12px;
+            background: rgba(4, 18, 48, 0.5);
+            border-left: 1px solid rgba(0, 0, 0, 0.45);
+            border-right: 1px solid rgba(147, 197, 253, 0.22);
         }
-        .side-groove.left { left: 0; }
-        .side-groove.right { right: 0; }
+        .gba-groove.left { left: 0; }
+        .gba-groove.right { right: 0; }
 
-        /* Cavidade onde fica o adesivo/capa */
-        .label-recess {
-            position: relative;
-            width: 320px;
-            height: 158px;
-            margin-top: 12px;
-            background: #041029;
-            border-radius: 6px;
+        /* Rebaixo da etiqueta */
+        .gba-label-recess {
+            width: 224px;
+            height: 122px;
+            margin-top: 9px;
             padding: 3px;
-            box-shadow: 
-                inset 0 3px 8px rgba(0, 0, 0, 0.9),
-                0 1px 0 rgba(130, 190, 255, 0.25);
+            background: #06132e;
+            border-radius: 5px;
+            box-shadow:
+                inset 0 2px 5px rgba(0, 0, 0, 0.85),
+                0 1px 1px rgba(147, 197, 253, 0.25);
+            display: flex;
+            z-index: 2;
         }
 
-        /* Imagem da capa recortada para mostrar a arte frontal (lado direito de pokemonsapphire.jpg) */
-        .cartridge-label {
+        .gba-label-sticker {
             width: 100%;
             height: 100%;
-            border-radius: 4px;
+            border-radius: 3px;
             overflow: hidden;
             position: relative;
+            background: #0b1c48;
+            border: 1px solid #040c1f;
+        }
+
+        /* Recorte da frente da capa (lado direito de pokemonsapphire.jpg) */
+        .gba-sticker-art {
+            width: 100%;
+            height: 100%;
             background-color: #0b1c48;
-            background-image: url('pokemonsapphire.jpg');
-            /* Ajusta o enquadramento para exibir apenas a frente da capa onde está o Kyogre e o logo */
-            background-size: 218% auto;
             background-position: right center;
+            background-size: 218% auto;
             background-repeat: no-repeat;
         }
 
-        /* Efeito de brilho plástico sobre o adesivo */
-        .cartridge-label::after {
+        /* Reflexo na etiqueta */
+        .gba-label-sticker::after {
             content: '';
             position: absolute;
-            inset: 0;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
             background: linear-gradient(
-                125deg,
-                rgba(255, 255, 255, 0.22) 0%,
-                rgba(255, 255, 255, 0.05) 35%,
-                rgba(255, 255, 255, 0) 60%
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.25),
+                transparent
             );
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+            z-index: 3;
             pointer-events: none;
         }
 
-        /* Seta pequena na base do cartucho */
-        .bottom-arrow {
-            margin-top: 8px;
+        .gba-cart-body:hover .gba-label-sticker::after {
+            left: 160%;
+        }
+
+        /* Seta inferior do cartucho */
+        .gba-bottom-arrow {
+            margin-top: 5px;
             width: 0;
             height: 0;
-            border-left: 9px solid transparent;
-            border-right: 9px solid transparent;
-            border-top: 10px solid rgba(10, 42, 102, 0.9);
-            filter: drop-shadow(0 1px 0 rgba(120, 180, 255, 0.3));
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 7px solid rgba(5, 21, 56, 0.9);
+            filter: drop-shadow(0 1px 0 rgba(147, 197, 253, 0.25));
         }
 
-        /* Painel de informações e botão para a ROM */
-        .info-panel {
-            margin-top: 30px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 18px 24px;
-            text-align: center;
-            max-width: 420px;
+        /* Informações */
+        .content {
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            color: #e5e5e5;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .meta-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            font-size: 13px;
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        .details ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        /* Botão jogar */
+        .btn-play {
+            display: block;
             width: 100%;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-        }
-
-        .info-panel h1 {
-            font-size: 1.2rem;
-            color: #60a5fa;
-            margin-bottom: 6px;
-        }
-
-        .info-panel p {
-            font-size: 0.88rem;
-            color: #94a3b8;
-            margin-bottom: 14px;
-            word-break: break-word;
-        }
-
-        .rom-button {
-            display: inline-block;
-            background: #2563eb;
-            color: #fff;
-            padding: 10px 18px;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            border: none;
-            transition: background 0.2s;
-        }
-
-        .rom-button:hover {
+            padding: 16px;
             background: #1d4ed8;
+            color: #fff;
+            border: 1px solid #60a5fa;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            outline: none;
+            position: relative;
+            z-index: 10;
+            transition: background 0.2s, transform 0.1s;
         }
 
-        #romInput {
+        .btn-play:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-play:active {
+            background: #1e40af;
+            transform: translateY(0);
+        }
+
+        /* Emulador */
+        #game-container {
             display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            z-index: 99999;
+            background: #000;
+            overflow: hidden;
         }
 
-        #romStatus {
-            margin-top: 10px;
-            font-size: 0.82rem;
-            color: #34d399;
+        #game {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            overflow: hidden;
+        }
+
+        @media screen and (max-width: 768px) {
+            #game canvas {
+                width: 100vw !important;
+                height: auto !important;
+                max-width: 100vw !important;
+                max-height: 90dvh !important;
+                aspect-ratio: 3 / 2;
+                object-fit: contain;
+                display: block;
+            }
+        }
+
+        @media screen and (max-width: 768px) and (orientation: landscape) {
+            #game canvas {
+                width: auto !important;
+                height: 100dvh !important;
+                max-width: 100vw !important;
+                max-height: 100dvh !important;
+                aspect-ratio: 3 / 2;
+                object-fit: contain;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .gba-cart-body {
+                transform: scale(0.88) translateZ(20px);
+            }
+
+            #game-card {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Cartucho do Game Boy Advance -->
-    <div class="gba-cartridge" title="Pokémon Sapphire Version (GBA)">
-        <div class="gba-top-lip">
-            <span class="gba-top-text">GAME BOY ADVANCE</span>
+    <header id="header-bar">
+        <span class="badge">KUBO TOUCH</span>
+    </header>
+
+    <div id="game-card">
+
+        <!-- Cartucho Game Boy Advance -->
+        <div class="cartridge-wrapper" id="cartridge3d">
+            <div class="gba-cart-body">
+                <div class="gba-top-band">
+                    <span class="gba-logo-text">GAME BOY ADVANCE</span>
+                </div>
+
+                <div class="gba-groove left"></div>
+                <div class="gba-groove right"></div>
+
+                <div class="gba-label-recess">
+                    <div class="gba-label-sticker">
+                        <div id="cover-art" class="gba-sticker-art" role="img" aria-label="Capa Pokémon Sapphire Version"></div>
+                    </div>
+                </div>
+
+                <div class="gba-bottom-arrow"></div>
+            </div>
         </div>
 
-        <div class="side-groove left"></div>
-        <div class="side-groove right"></div>
+        <!-- Informações do jogo -->
+        <div class="content">
+            <h1>Pokémon Sapphire Version</h1>
 
-        <div class="label-recess">
-            <div class="cartridge-label" aria-label="Capa Pokémon Sapphire Version"></div>
+            <div class="meta-info">
+                <span>🎮 1-4 Jogadores (Link)</span>
+                <span>📅 2003</span>
+                <span>🕹️ Nintendo (GBA)</span>
+            </div>
+
+            <p class="description">
+                Explore a região de Hoenn, enfrente a Equipe Aqua e capture Kyogre nesta edição clássica do Game Boy Advance com batalhas em dupla e concursos Pokémon.
+            </p>
+
+            <div class="details">
+                <ul>
+                    <li><strong>🕹️ Gênero:</strong> RPG / Aventura</li>
+                </ul>
+            </div>
+
+            <button id="play-btn" class="btn-play">
+                JOGAR AGORA
+            </button>
         </div>
-
-        <div class="bottom-arrow"></div>
     </div>
 
-    <!-- Informações do Arquivo ROM -->
-    <div class="info-panel">
-        <h1>Pokémon - Sapphire Version</h1>
-        <p>Arquivo associado: <strong>Pokemon - Sapphire Version (USA, Europe) (Rev 2).gba</strong></p>
-        
-        <label for="romInput" class="rom-button">Selecionar arquivo .gba local</label>
-        <input type="file" id="romInput" accept=".gba">
-        <div id="romStatus"></div>
+    <!-- Tela do jogo -->
+    <div id="game-container">
+        <div id="game"></div>
     </div>
 
     <script>
-        const romInput = document.getElementById('romInput');
-        const romStatus = document.getElementById('romStatus');
+        /* Capa do jogo */
+        const COVER_FILE = 'pokemonsapphire.jpg';
+        document.getElementById('cover-art').style.backgroundImage = `url('./${encodeURI(COVER_FILE)}')`;
 
-        romInput.addEventListener('change', (event) => {
-            const file = event.target.files[0];
-            if (file) {
-                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-                romStatus.textContent = `ROM carregada: ${file.name} (${sizeMB} MB)`;
-            } else {
-                romStatus.textContent = '';
-            }
+        /* Efeito 3D do cartucho */
+        const card = document.getElementById('game-card');
+        const cartridge = document.getElementById('cartridge3d');
+
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            const rotateX = (-y / 14).toFixed(2);
+            const rotateY = (x / 14).toFixed(2);
+
+            cartridge.style.transform =
+                `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            cartridge.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+            cartridge.style.transition = 'transform 0.5s ease';
+        });
+
+        card.addEventListener('mouseenter', () => {
+            cartridge.style.transition = 'none';
+        });
+
+        /* Configuração dos arquivos do repositório */
+        const ROM_FILE = 'Pokemon - Sapphire Version (USA, Europe) (Rev 2).gba';
+
+        const CDN_BASES = [
+            'https://cdn.emulatorjs.org/stable/data/',
+            'https://cdn.emulatorjs.org/latest/data/'
+        ];
+
+        function launchEmulator(coreName = 'mgba', cdnIndex = 0) {
+            document.getElementById('header-bar').style.display = 'none';
+            document.getElementById('game-card').style.display = 'none';
+
+            const container = document.getElementById('game-container');
+            const gameDiv = document.getElementById('game');
+            container.style.display = 'block';
+            gameDiv.innerHTML = '';
+
+            const oldLoader = document.getElementById('ejs-loader-script');
+            if (oldLoader) oldLoader.remove();
+
+            Object.keys(window).forEach((key) => {
+                if (key.startsWith('EJS_')) {
+                    delete window[key];
+                }
+            });
+
+            window.EJS_player = '#game';
+            window.EJS_core = coreName;
+            window.EJS_gameName = 'Pokémon Sapphire Version';
+            window.EJS_color = '#1d4ed8';
+            window.EJS_startOnLoaded = true;
+            window.EJS_pathtodata = CDN_BASES[cdnIndex] || CDN_BASES[0];
+            window.EJS_gameUrl = encodeURI(ROM_FILE);
+
+            const script = document.createElement('script');
+            script.id = 'ejs-loader-script';
+            script.src = window.EJS_pathtodata + 'loader.js';
+            script.async = true;
+
+            script.onerror = () => {
+                if (cdnIndex + 1 < CDN_BASES.length) {
+                    launchEmulator(coreName, cdnIndex + 1);
+                }
+            };
+
+            document.body.appendChild(script);
+        }
+
+        document.getElementById('play-btn').addEventListener('click', function () {
+            launchEmulator('mgba', 0);
         });
     </script>
 
