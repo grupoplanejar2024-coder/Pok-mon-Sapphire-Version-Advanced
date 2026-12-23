@@ -57,7 +57,7 @@
             perspective: 1000px;
         }
 
-        /* Área da capa sem cartucho */
+        /* Área da capa inteira (estilo image_eeb796.jpg) */
         .cover-wrapper {
             width: 100%;
             padding: 22px 20px 10px 20px;
@@ -74,15 +74,26 @@
             overflow: hidden;
             position: relative;
             background-color: #0b1c48;
-            background-position: 96.8% 54%;
-            background-size: 272% auto;
-            background-repeat: no-repeat;
             border: 1.5px solid rgba(96, 165, 250, 0.35);
             box-shadow:
                 0 16px 32px rgba(0, 0, 0, 0.75),
                 inset 0 1px 0 rgba(255, 255, 255, 0.18);
             transition: transform 0.12s ease-out, box-shadow 0.25s ease;
             cursor: pointer;
+        }
+
+        /* Recorte da arte frontal completa da caixa (sem verso nem lombada) */
+        .cover-art {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 248%;
+            height: 100%;
+            background-color: #0b1c48;
+            background-position: right center;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            pointer-events: none;
         }
 
         .cover-frame::after {
@@ -101,6 +112,7 @@
             transform: skewX(-25deg);
             transition: left 0.65s ease;
             pointer-events: none;
+            z-index: 2;
         }
 
         .cover-frame:hover::after {
@@ -120,6 +132,7 @@
             background: rgba(11, 28, 72, 0.92);
             font-size: 13px;
             color: #cbd5e1;
+            z-index: 3;
         }
 
         .cover-fallback label {
@@ -267,7 +280,7 @@
 
     <div id="game-card">
 
-        <!-- Capa do jogo sem cartucho -->
+        <!-- Capa do jogo inteira -->
         <div class="cover-wrapper">
             <div
                 id="cover-frame"
@@ -275,6 +288,8 @@
                 role="img"
                 aria-label="Capa Pokémon Sapphire Version"
             >
+                <div id="cover-art" class="cover-art"></div>
+
                 <div id="cover-fallback" class="cover-fallback">
                     <span>Imagem da capa não encontrada na pasta.</span>
                     <label for="cover-upload">Escolher imagem</label>
@@ -317,6 +332,7 @@
     <script>
         /* Capa do jogo com fallback automático entre os nomes enviados */
         const COVER_CANDIDATES = [
+            'pokemonsapphire_5.jpg',
             'pokemonsapphire_4.jpg',
             'pokemonsapphire_3.jpg',
             'pokemonsapphire_2.jpg',
@@ -324,6 +340,7 @@
         ];
 
         const coverFrame = document.getElementById('cover-frame');
+        const coverArt = document.getElementById('cover-art');
         const coverFallback = document.getElementById('cover-fallback');
         const coverUpload = document.getElementById('cover-upload');
 
@@ -336,7 +353,7 @@
             const candidate = COVER_CANDIDATES[index];
             const probe = new Image();
             probe.onload = () => {
-                coverFrame.style.backgroundImage = `url('./${encodeURI(candidate)}')`;
+                coverArt.style.backgroundImage = `url('./${encodeURI(candidate)}')`;
                 coverFallback.style.display = 'none';
             };
             probe.onerror = () => tryLoadCover(index + 1);
@@ -347,7 +364,7 @@
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             const url = URL.createObjectURL(file);
-            coverFrame.style.backgroundImage = `url('${url}')`;
+            coverArt.style.backgroundImage = `url('${url}')`;
             coverFallback.style.display = 'none';
         });
 
